@@ -1,0 +1,8 @@
+numpy
+scipy
+scikit-image
+opencv-python-headless
+Pillow
+cairocffi
+fonttools
+brotli
