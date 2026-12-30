@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Comparação com o renderizador original</title><canvas id="c"></canvas>
+<script type="module">
+import { Engine } from './js/engine.js'; import { SCENES, load, compose } from './js/scenes.js';
+const E = new Engine(document.getElementById('c')), cache = {}; E.resize(1920, 1080); E.H === 1080 || (E.H = 0);
+async function get(n) { if (!cache[n]) { const d = {}; for (const f of SCENES[n].files) d[f] = await load(f); cache[n] = new SCENES[n](E, d); } return cache[n]; }
+// renders film frame `t` of scene `n` without grain or text
+window.ref = async (n, t) => { const s = await get(n); E.film(compose(s, s.phase(t), t, s.camera(t)), s.ns, 0); return document.getElementById('c').toDataURL('image/png'); };
+window.bench = async (n, t, ns, k = 12) => { const s = await get(n), gl = E.gl, px = new Uint8Array(4); const go = (i) => { E.film(compose(s, s.phase(t) + i * .01, t + i * .03, s.camera(t)), ns, 0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }; go(0); go(1); const a = performance.now(); for (let i = 0; i < k; i++) go(i); return (performance.now() - a) / k; };
+window.gpu = () => { const g = E.gl, e = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER); }; window.ready = true;
+</script>

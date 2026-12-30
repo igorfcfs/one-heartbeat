@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Heartbeat: coração interativo</title>
+<meta name="description" content="Um coração humano calculado em código, para explorar em tempo real.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23120606'/%3E%3Cpath d='M3 18h8l3-10 4 16 3-6h8' fill='none' stroke='%23fff4e8' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Coração em 3D. Arraste para girar, role para aproximar."></canvas>
+<svg id="leaders" aria-hidden="true"></svg><div id="labels"></div>
+<div id="fade"></div>
+<header><h1>One Heartbeat</h1><nav id="scenes" aria-label="Cenas"></nav></header>
+<section id="caption" aria-live="polite"><h2></h2><p></p><small></small></section>
+<aside id="info" hidden><button class="x" aria-label="Fechar">×</button><h2></h2><div class="body"></div><button class="go" hidden></button></aside>
+<div id="scale" hidden><span></span><i></i></div>
+<footer>
+  <button id="play" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+  <div id="ecgbox"><canvas id="ecg" role="slider" tabindex="0" aria-label="Fase do batimento" aria-valuemin="0" aria-valuemax="100"></canvas><output id="phase"></output></div>
+  <label id="rate"><span>Ritmo</span><input type="range" min="0" max="100" aria-label="Ritmo"><output></output></label>
+  <div id="tools">
+    <button id="bfilm">Assistir ao filme</button><button id="bhome">Recentrar</button><button id="blab" aria-pressed="true">Rótulos</button><button id="bsnd" aria-pressed="false">Som</button><button id="bq" aria-pressed="false" title="Sempre usa todas as amostras por quadro do filme. Fica mais lento em movimento.">Qualidade máxima</button><button id="babout">Sobre</button>
+  </div>
+</footer>
+<div id="load"><p>Carregando</p><i><b></b></i></div>
+<dialog id="about"><button class="x" aria-label="Fechar">×</button>
+<h2>Sobre este coração</h2>
+<p>Versão navegável do filme <em>One Heartbeat</em>. A geometria, o movimento, os materiais e as luzes são os do filme. O que mudou foi onde a imagem é calculada: na placa de vídeo, na hora, a partir de qualquer ângulo.</p>
+<p>Com a imagem em movimento, o número de amostras por quadro se adapta ao seu computador. Ao pausar, a imagem se refina até passar da qualidade do filme.</p>
+<h3>Valva mitral: publicado e simulado</h3>
+<table><thead><tr><th>Medida</th><th>Publicado</th><th>Este modelo</th></tr></thead><tbody>
+<tr><td>Altura de tenda [2]</td><td>7,4 ± 1,3 mm</td><td>7,2 mm</td></tr><tr><td>Folheto anterior [2]</td><td>21,2 ± 3,0 mm</td><td>22,2 mm</td></tr><tr class="out"><td>Folheto posterior [2]</td><td>9,8 ± 2,0 mm</td><td>14,8 mm (fora da faixa)</td></tr><tr><td>Cordas até A2 [1]</td><td>19,4 ± 1,2 mm</td><td>19,3 mm</td></tr><tr><td>Cordas até P2 [1]</td><td>14,5 ± 0,9 mm</td><td>15,3 mm</td></tr><tr class="out"><td>Cordas até as comissuras [1]</td><td>13,2 e 15,0 mm</td><td>18,6 mm (fora da faixa)</td></tr></tbody></table>
+<h3>Limites</h3>
+<ul><li>É uma visualização. Não serve como referência médica.</li><li>O coração inteiro e o corte foram modelados à mão, com proporções realistas. Não vêm de um exame.</li><li>As valvas pequenas dentro do corte são animadas, não simuladas.</li><li>Os pontos vermelhos perto das valvas só mostram o fluxo. Células reais seriam invisíveis nessa escala.</li><li>Cores, luz e textura do músculo são escolhas artísticas.</li></ul>
+<h3>Fontes</h3>
+<ol><li><a href="https://doi.org/10.1186/s13019-023-02232-2" target="_blank" rel="noopener">Barry e colaboradores, Journal of Cardiothoracic Surgery, 2023</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7369193" target="_blank" rel="noopener">Oliveira e colaboradores, Journal of Anatomy, 2020</a></li></ol>
+<h3>Atalhos</h3><p><kbd>espaço</kbd> pausar · <kbd>←</kbd> <kbd>→</kbd> avançar a fase · <kbd>1</kbd> a <kbd>5</kbd> cenas · <kbd>F</kbd> filme · <kbd>L</kbd> rótulos</p>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body></html>
